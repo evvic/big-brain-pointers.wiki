@@ -1,9 +1,18 @@
+# lvalues and rvalues
 This wiki will go over basics of C++ `lvalues` and `rvalues`
 
-- `lvalues` typically called locator values as they have some sort of location
+- `lvalue`s are some variables with storage backing them
+  - `lvalue` references can only take `lvalue`s in unless they are const
+- `rvalue`s are temporary values
+  - `rvalue` references can only take temporary `rvalues`
 
-# Code Examples
-## 1
+
+
+- `lvalues` typically called locator values as they have some sort of location
+- Cannot take an `lvalue` reference from an `rvalue`
+
+## Code Examples
+### 1
 ```cpp
 int i = 10;
 ```
@@ -16,20 +25,20 @@ int i = 10;
   - Then `10` is the `rvalue`; it is a numeric literal with no storage or location
     - Until it is assigned to an `lvalue`
     - **Cannot assign values to `rvalues`** because it has no location
-## 2
+### 2
 ```cpp
 int getValue() {
     return 10;
 }
 
 int main() {
-   int i = getValue();
+    int i = getValue();
 }
 ```
 - In this case, `getValue()` returns an `rvalue`; a temporary value
   - It is temporary because the returned int has no location or storage
 - The `rvalue` is being stored into the `lvalue`
-## 3
+### 3
 ```cpp
 // returns an lvalue reference
 int& getValue() {
@@ -38,6 +47,31 @@ int& getValue() {
 }
 
 int main() {
-   int i = getValue();
+    int i = getValue();
+    getValue() = i;
 }
+```
+- `getValue()` has been modified to hold a static int
+  - Therefore it can now be used as an `lvalue`
+
+### 4
+```cpp
+// returns an lvalue reference
+void setValue(const int& value) {
+    // do something with value
+}
+
+int main() {
+    int i = 10;
+    setValue(i);  // not temporary
+    setValue(10); // temporary
+}
+```
+- Cannot take an `lvalue` reference from an `rvalue`
+  - if `setValue(int& value)` params takes a reference to an `lvalue`, it cannot therefore take an `rvalue`, i.e. 10
+- If it is a `const lvalue` reference, it can be assigned an `rvalue`:
+```cpp
+int i = 10;
+int& a = 10;       // THIS DOES NOT WORK
+cosnt int& a = 10; // THIS WORKS
 ```
