@@ -1,3 +1,9 @@
+# Move Seemantics
+- Allow moving objects around
+- Situations where we do not want to copy objects around but to directly move it for better performance
+- C++11 introduced rvalue references which are necessary for move semantics
+
+
 # lvalues and rvalues
 This wiki will go over basics of C++ `lvalues` and `rvalues`
 
