@@ -34,12 +34,10 @@ String(String&& other) {
 # lvalues and rvalues
 This wiki will go over basics of C++ `lvalues` and `rvalues`
 
-- `lvalue`s are some variables with storage backing them
+- `lvalue`s are values with a name and address in memory
   - `lvalue` references can only take `lvalue`s in unless they are const
 - `rvalue`s are temporary values
   - `rvalue` references can only take temporary `rvalues`
-
-
 
 - `lvalues` typically called locator values as they have some sort of location
 - Cannot take an `lvalue` reference from an `rvalue`
@@ -108,3 +106,17 @@ int i = 10;
 int& a = 10;       // THIS DOES NOT WORK
 cosnt int& a = 10; // THIS WORKS
 ```
+
+# Expression Value Categories
+[C++17 updated the lvalue and rvalue](https://en.cppreference.com/w/cpp/language/value_category) to have more specific categories
+
+![image](https://github.com/user-attachments/assets/ff4af7be-dd61-41f8-8d43-da65f5538489)
+
+- `glvalue` ("generalized" lvalue): is an expression whose evaluation determines the identity of an object or function
+- `prvalue` ("pure" rvalue): is an expression whose evaluation
+  - computes the value of an operand of a built-in operator (such prvalue has no result object)
+  - initializes an object (such prvalue has a result object)
+- `xvalue` ("eXpiring" value): a `glvalue` that denotes an object whose resources can be reused
+- `lvalue`: a `glvalue` that is not an `rvalue`
+- `rvalue`: a `prvalue` or `xvalue`
+-`prvalues`
